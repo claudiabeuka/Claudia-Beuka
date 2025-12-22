@@ -3,7 +3,6 @@ tabla = [
     [".", ".", "."],
     [".", ".", "."]
 ]
-
 nr_linii = len(tabla)
 nr_coloane = len(tabla[0])
 def afiseaza(tabla):
@@ -25,28 +24,22 @@ def citeste_mutare(tabla, jucator):
                 print("Pozitia este ocupata")
         else:
             print("Coordonate invalide")
-
     return linia, coloana
 def stare_joc(tabla):
     for i in range(3):
         if tabla[i][0] == tabla[i][1] and tabla[i][1] == tabla[i][2] and tabla[i][0] != ".":
             return tabla[i][0]
-
     for j in range(3):
         if tabla[0][j] == tabla[1][j] and tabla[1][j] == tabla[2][j] and tabla[0][j] != ".":
             return tabla[0][j]
-
     if tabla[0][0] == tabla[1][1] and tabla[1][1] == tabla[2][2] and tabla[0][0] != ".":
         return tabla[0][0]
-
     if tabla[0][2] == tabla[1][1] and tabla[1][1] == tabla[2][0] and tabla[0][2] != ".":
         return tabla[0][2]
-
     for i in range(3):
         for j in range(3):
             if tabla[i][j] == ".":
                 return "CONTINUA"
-
     return "EGAL"
 joc_terminat = False
 jucator = "X"
